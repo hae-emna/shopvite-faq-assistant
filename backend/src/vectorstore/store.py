@@ -1,9 +1,5 @@
-import sys
-from types import SimpleNamespace
-
 from langchain_community.embeddings import HuggingFaceInferenceAPIEmbeddings
 from langchain_community.vectorstores import Chroma
-from langchain_core.documents import Document
 
 from src.config import settings
 
