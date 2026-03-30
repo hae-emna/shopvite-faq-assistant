@@ -1,0 +1,190 @@
+[
+  {
+    "id": "SV-001",
+    "nom": "Apple iPhone 15",
+    "categorie": "Smartphones",
+    "prix": 999,
+    "prix_promo": null,
+    "stockage": "128 GB",
+    "couleurs_disponibles": ["Noir", "Blanc", "Rose", "Jaune", "Bleu"],
+    "ecran": "6.1 pouces Super Retina XDR OLED",
+    "processeur": "Apple A16 Bionic",
+    "batterie": "3877 mAh — autonomie estimée 20h vidéo",
+    "appareil_photo": "Double capteur 48 MP + 12 MP, vidéo 4K 60fps",
+    "connectivite": "5G, WiFi 6, Bluetooth 5.3, USB-C",
+    "garantie_constructeur": "1 an Apple — extensible avec AppleCare+",
+    "poids": "171 g",
+    "resistance": "IP68 — résistant à l'eau jusqu'à 6m pendant 30 min",
+    "disponibilite": "En stock",
+    "delai_livraison": "24h (express) ou 3–5 jours (standard)",
+    "note_clients": 4.7,
+    "avis_count": 1243,
+    "points_forts": [
+      "Excellent appareil photo",
+      "Ecosystème Apple fluide",
+      "Longue durée de support logiciel (6 ans minimum)"
+    ],
+    "points_faibles": [
+      "Prix élevé",
+      "Pas de chargeur inclus",
+      "Chargeur vendu séparément (29 €)"
+    ]
+  },
+  {
+    "id": "SV-002",
+    "nom": "Samsung Galaxy S24",
+    "categorie": "Smartphones",
+    "prix": 899,
+    "prix_promo": 849,
+    "stockage": "256 GB",
+    "couleurs_disponibles": ["Onyx Black", "Marble Gray", "Cobalt Violet", "Amber Yellow"],
+    "ecran": "6.2 pouces Dynamic AMOLED 2X, 120 Hz",
+    "processeur": "Snapdragon 8 Gen 3",
+    "batterie": "4000 mAh — autonomie estimée 22h vidéo",
+    "appareil_photo": "Triple capteur 50 MP + 12 MP + 10 MP, zoom optique 3x",
+    "connectivite": "5G, WiFi 7, Bluetooth 5.3, USB-C 3.2",
+    "garantie_constructeur": "2 ans Samsung — extensible avec Samsung Care+",
+    "poids": "167 g",
+    "resistance": "IP68 — résistant à l'eau jusqu'à 1.5m pendant 30 min",
+    "disponibilite": "En stock",
+    "delai_livraison": "24h (express) ou 3–5 jours (standard)",
+    "note_clients": 4.5,
+    "avis_count": 987,
+    "points_forts": [
+      "Fonctions IA Galaxy (résumé d'appels, traduction live)",
+      "Garantie 2 ans constructeur incluse",
+      "Meilleur rapport qualité/prix de la gamme premium",
+      "7 ans de mises à jour Android garanties"
+    ],
+    "points_faibles": [
+      "Chauffe légèrement en jeu intensif",
+      "Batterie plus petite que les concurrents"
+    ]
+  },
+  {
+    "id": "SV-003",
+    "nom": "Sony WH-1000XM5",
+    "categorie": "Casques audio",
+    "prix": 349,
+    "prix_promo": 299,
+    "stockage": null,
+    "couleurs_disponibles": ["Noir", "Argent"],
+    "ecran": null,
+    "processeur": "Processeur intégré V1 + QN1",
+    "batterie": "30 heures d'autonomie avec ANC activé — charge rapide 3 min = 3h",
+    "appareil_photo": null,
+    "connectivite": "Bluetooth 5.2, NFC, jack 3.5mm (câble inclus)",
+    "garantie_constructeur": "2 ans Sony",
+    "poids": "250 g",
+    "resistance": null,
+    "disponibilite": "En stock",
+    "delai_livraison": "3–5 jours (standard)",
+    "note_clients": 4.8,
+    "avis_count": 2156,
+    "points_forts": [
+      "Meilleure réduction de bruit active du marché (avis experts 2024)",
+      "Son Hi-Res Audio certifié",
+      "Confort exceptionnel pour longues sessions",
+      "Compatible multipoint (2 appareils simultanément)"
+    ],
+    "points_faibles": [
+      "Pliage moins compact que le modèle précédent XM4",
+      "Pas de certification étanchéité"
+    ]
+  },
+  {
+    "id": "SV-004",
+    "nom": "Apple MacBook Air M3 13 pouces",
+    "categorie": "Ordinateurs portables",
+    "prix": 1299,
+    "prix_promo": null,
+    "stockage": "256 GB SSD",
+    "couleurs_disponibles": ["Minuit", "Lumière stellaire", "Gris sidéral", "Argent"],
+    "ecran": "13.6 pouces Liquid Retina, 2560x1664, 224 ppi",
+    "processeur": "Apple M3 — CPU 8 cœurs, GPU 8 cœurs",
+    "ram": "8 GB RAM unifiée (extensible à 16 ou 24 GB à la commande)",
+    "batterie": "Jusqu'à 18 heures d'autonomie",
+    "appareil_photo": "Caméra FaceTime HD 1080p",
+    "connectivite": "WiFi 6E, Bluetooth 5.3, 2x Thunderbolt/USB4, MagSafe 3, jack audio",
+    "garantie_constructeur": "1 an Apple — extensible avec AppleCare+",
+    "poids": "1.24 kg",
+    "resistance": null,
+    "disponibilite": "En stock",
+    "delai_livraison": "3–5 jours (standard)",
+    "note_clients": 4.9,
+    "avis_count": 3421,
+    "points_forts": [
+      "Silence total — aucun ventilateur",
+      "Autonomie exceptionnelle (18h réelles)",
+      "Performance M3 largement suffisante pour usage bureautique et créatif",
+      "Légèreté record pour la catégorie"
+    ],
+    "points_faibles": [
+      "RAM de base (8 GB) juste pour les usages intensifs",
+      "Pas de port HDMI ni SD natif",
+      "Prix élevé à configuration équivalente vs concurrents Windows"
+    ]
+  },
+  {
+    "id": "SV-005",
+    "nom": "Samsung TV QLED 55 pouces QE55Q80C",
+    "categorie": "Télévisions",
+    "prix": 799,
+    "prix_promo": 699,
+    "stockage": null,
+    "couleurs_disponibles": ["Noir"],
+    "ecran": "55 pouces QLED 4K, 3840x2160, 120 Hz, HDR10+",
+    "processeur": "Neural Quantum Processor 4K",
+    "batterie": null,
+    "appareil_photo": null,
+    "connectivite": "WiFi, Bluetooth, 4x HDMI 2.1, 2x USB, LAN, CI+",
+    "garantie_constructeur": "2 ans Samsung",
+    "poids": "17.1 kg (sans pied)",
+    "resistance": null,
+    "disponibilite": "En stock",
+    "delai_livraison": "Livraison spécialisée sur rendez-vous — 48h à 5 jours",
+    "note_clients": 4.4,
+    "avis_count": 654,
+    "points_forts": [
+      "Qualité d'image QLED excellente en luminosité élevée",
+      "Gaming Mode avec VRR et ALLM",
+      "Tizen OS fluide avec nombreuses apps",
+      "Compatible avec Alexa, Google Assistant, Bixby"
+    ],
+    "points_faibles": [
+      "Noirs moins profonds qu'un OLED",
+      "Télécommande Eco (pile solaire) peut manquer de réactivité"
+    ]
+  },
+  {
+    "id": "SV-006",
+    "nom": "Apple iPad Air 11 pouces M2",
+    "categorie": "Tablettes",
+    "prix": 799,
+    "prix_promo": null,
+    "stockage": "128 GB",
+    "couleurs_disponibles": ["Bleu", "Mauve", "Lumière stellaire", "Gris sidéral"],
+    "ecran": "11 pouces Liquid Retina, 2360x1640, 264 ppi, ProMotion 120Hz",
+    "processeur": "Apple M2",
+    "batterie": "Jusqu'à 10 heures d'autonomie",
+    "appareil_photo": "Caméra arrière 12 MP, caméra avant 12 MP Ultra grand angle",
+    "connectivite": "WiFi 6E, Bluetooth 5.3, USB-C avec USB 3, compatible Apple Pencil Pro",
+    "garantie_constructeur": "1 an Apple — extensible avec AppleCare+",
+    "poids": "462 g",
+    "resistance": null,
+    "disponibilite": "En stock",
+    "delai_livraison": "3–5 jours (standard)",
+    "note_clients": 4.6,
+    "avis_count": 892,
+    "points_forts": [
+      "Polyvalence créativité + productivité",
+      "Compatible Magic Keyboard et Apple Pencil Pro",
+      "Ecran de qualité professionnelle",
+      "Puce M2 très performante pour une tablette"
+    ],
+    "points_faibles": [
+      "Accessoires vendus séparément (coûteux)",
+      "iPadOS encore limité vs macOS pour certains usages professionnels"
+    ]
+  }
+]
