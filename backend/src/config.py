@@ -6,9 +6,18 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
+
 class Settings(BaseSettings):
     EMBEDDING_MODEL: str = os.getenv("EMBEDDING_MODEL", "text-embedding-3-small")
     CHROMA_DIR: str = os.getenv("CHROMA_DIR", "chroma_db")
     HF_API_KEY: str = os.getenv("HF_API_KEY", "")
+    LLM_MODEL: str = os.getenv("LLM_MODEL", "Qwen/Qwen3.5-9B:together")
+    LLM_ENABLE_THINKING: bool = os.getenv("LLM_ENABLE_THINKING", "false").lower() in (
+        "1",
+        "true",
+        "yes",
+    )
+    LLM_MAX_NEW_TOKENS: int = int(os.getenv("LLM_MAX_NEW_TOKENS", "10000"))
+
 
 settings = Settings()

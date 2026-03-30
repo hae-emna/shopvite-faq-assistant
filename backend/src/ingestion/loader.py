@@ -19,14 +19,17 @@ LOADERS = {
 def load_documents(data_dir: str) -> list:
     """Charge tous les documents du répertoire data/."""
     docs = []
-    for path in Path(data_dir).iterdir():
+    root = Path(data_dir)
+    entries = sorted(root.iterdir(), key=lambda p: p.name)
+    for path in entries:
         if path.suffix == ".json":
             loader = JSONLoader(str(path), jq_schema=".[]", text_content=False)
         elif path.suffix in LOADERS:
             loader = LOADERS[path.suffix](str(path))
         else:
             continue
-        docs.extend(loader.load())
+        loaded = loader.load()
+        docs.extend(loaded)
     return docs
 
 

@@ -1,7 +1,11 @@
-from langchain_community.embeddings import HuggingFaceInferenceAPIEmbeddings
-from langchain_community.vectorstores import Chroma
+from langchain_chroma import Chroma
+from langchain_huggingface import HuggingFaceEndpointEmbeddings
 
 from src.config import settings
+
+
+def _hf_hub_token() -> str:
+    return (settings.HF_TOKEN or settings.HF_API_KEY or "").strip()
 
 
 def get_vectorstore(chunks=None) -> Chroma:
@@ -10,9 +14,9 @@ def get_vectorstore(chunks=None) -> Chroma:
     Si chunks fournis → indexation. Sinon → chargement depuis le disque.
     """
 
-    embeddings = HuggingFaceInferenceAPIEmbeddings(
-        api_key=settings.HF_API_KEY,
-        model_name=settings.EMBEDDING_MODEL,
+    embeddings = HuggingFaceEndpointEmbeddings(
+        repo_id=settings.EMBEDDING_MODEL,
+        huggingfacehub_api_token=_hf_hub_token(),
     )
 
     if chunks:
@@ -26,4 +30,3 @@ def get_vectorstore(chunks=None) -> Chroma:
         persist_directory=settings.CHROMA_DIR,
         embedding_function=embeddings,
     )
-
