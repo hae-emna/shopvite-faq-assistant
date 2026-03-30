@@ -1,0 +1,13 @@
+# Réflexion sur le système RAG ShopVite
+
+## Justification du prompt engineering
+
+Le prompt système adopte une approche directive et contrainte pour limiter les hallucinations, problème central des LLMs en contexte FAQ e-commerce. Les règles absolues (notamment la règle 1 et 2) forcent le modèle à rester ancré dans les extraits récupérés plutôt que de mobiliser sa connaissance générale. Le choix du few-shot avec deux exemples antagonistes — une question couverte et une hors-scope, sert à ancrer le comportement aux deux extrêmes du spectre, ce qui guide mieux le modèle que des instructions abstraites seules. L'instruction de citer la source à chaque réponse est volontaire : elle crée une traçabilité utile à la fois pour le client et pour l'évaluation automatique du pipeline. Enfin, la phrase rigide pour les questions hors-périmètre ("Je n'ai pas d'information...") est un garde-fou explicite contre les réponses "créatives" hors-contexte, au prix d'un ton parfois un peu mécanique.
+
+## Ce que je ferais différemment avec plus de temps
+
+Deux choses principalement. D'abord, je mettrais en place un reranker (ex. cross-encoder/ms-marco) entre le retrieval Chroma et la génération : avec k=3 chunks fixes, il arrive qu'un chunk pertinent soit écarté au profit d'un chunk superficiellement similaire. Un reranker corrigerait ça sans toucher au prompt. Ensuite, je remplacerais le modèle juge Qwen3.5-9B par quelque chose de plus robuste pour l'évaluation, la question 10 a échoué à cause d'un JSON malformé en sortie du juge, ce qui montre une fragilité du parsing. J'ajouterais une validation de schéma stricte avec retry sur le juge, ou j'utiliserais un modèle qui supporte le mode response_format: json_object.
+
+## Limitation identifiée du système actuel
+
+La limitation la plus visible est le risque d'hallucination par contamination du few-shot. Dans l'exemple inclus dans le prompt, la réponse modèle mentionne "Le produit doit être non ouvert, sauf en cas de défaut constaté" — or cette condition n'est pas dans tous les chunks récupérés. Le modèle Q3 (écouteurs) a précisément reproduit ce comportement : il a répondu "à condition qu'ils soient non ouverts" avec un score de faithfulness de 0.5, ce qui indique que le juge a détecté une information inventée. Le few-shot a vraisemblablement induit cette fuite. La correction serait de rendre les exemples du prompt plus neutres et de ne jamais y introduire de conditions qui ne figurent pas dans le contexte fourni, ou mieux encore, de les retirer au profit d'un prompt purement instructif une fois que le comportement de base est stable.
