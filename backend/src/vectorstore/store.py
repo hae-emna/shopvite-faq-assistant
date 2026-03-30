@@ -4,9 +4,6 @@ from langchain_huggingface import HuggingFaceEndpointEmbeddings
 from src.config import settings
 
 
-def _hf_hub_token() -> str:
-    return (settings.HF_TOKEN or settings.HF_API_KEY or "").strip()
-
 
 def get_vectorstore(chunks=None) -> Chroma:
     """
@@ -16,7 +13,7 @@ def get_vectorstore(chunks=None) -> Chroma:
 
     embeddings = HuggingFaceEndpointEmbeddings(
         repo_id=settings.EMBEDDING_MODEL,
-        huggingfacehub_api_token=_hf_hub_token(),
+        huggingfacehub_api_token=settings.HF_API_KEY,
     )
 
     if chunks:
