@@ -69,6 +69,20 @@ L’API écoute sur `http://localhost:8000` (documentation interactive : `/docs`
 
 ---
 
+## Évaluation quantitative (RAG)
+
+Un script mesure le pipeline sur un jeu de questions fixes : pour chacune, **retrieval** puis **génération** (sans second passage retrieval), puis un **modèle juge** sur le Hub Hugging Face note la **fidélité au contexte** (*faithfulness*) et la **pertinence de la réponse** (*answer relevancy*) sur une échelle ramenée à \[0, 1\] (sans RAGAS). Le thinking est désactivé pour l’éval ; des retries et pauses limitent les erreurs de quota.
+
+Depuis le dossier `backend/` (avec `.env`, `chroma_db` à jour et dépendances installées) :
+
+```bash
+python scripts/run_rag_eval.py
+```
+
+Le rapport Markdown est écrit dans `backend/evaluation_report.md` (ou le chemin passé à `--out`). Un exemple de sortie est versionné ici : **[backend/evaluation_report.md](backend/evaluation_report.md)**.
+
+---
+
 ## Choix techniques par composant
 
 | Composant | Choix | Justification |
@@ -159,11 +173,14 @@ curl -s -X POST http://localhost:8000/ask \
 backend/
   data/           corpus FAQ (md, pdf, txt, json)
   scripts/ingest.py
+  scripts/run_rag_eval.py   évaluation RAG → evaluation_report.md
   src/
     api/          FastAPI, schémas, routes
     ingestion/    loaders, chunker
     vectorstore/  Chroma + embeddings HF
     generation/   prompt, appel LLM
+    evaluation/   juge HF (faithfulness / relevancy)
+  evaluation_report.md   rapport d’éval (régénéré par le script)
   chroma_db/      index (généré, monté en volume Docker)
 docker-compose.yml
 ```

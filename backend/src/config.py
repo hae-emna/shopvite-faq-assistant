@@ -18,6 +18,8 @@ class Settings(BaseSettings):
         "yes",
     )
     LLM_MAX_NEW_TOKENS: int = int(os.getenv("LLM_MAX_NEW_TOKENS", "10000"))
+    # Modèle Hub (chat completions) pour l'évaluation LLM-as-a-judge ; vide = même modèle que LLM_MODEL
+    EVAL_JUDGE_MODEL: str = os.getenv("EVAL_JUDGE_MODEL", "")
 
 
 settings = Settings()
