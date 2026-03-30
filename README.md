@@ -81,6 +81,8 @@ python scripts/run_rag_eval.py
 
 Le rapport Markdown est écrit dans `backend/evaluation_report.md` (ou le chemin passé à `--out`). Un exemple de sortie est versionné ici : **[backend/evaluation_report.md](backend/evaluation_report.md)**.
 
+Pour une synthèse sur le prompt, les choix de conception et les limites du système, voir **[backend/reflection.md](backend/reflection.md)**.
+
 ---
 
 ## Choix techniques par composant
@@ -181,6 +183,7 @@ backend/
     generation/   prompt, appel LLM
     evaluation/   juge HF (faithfulness / relevancy)
   evaluation_report.md   rapport d’éval (régénéré par le script)
+  reflection.md          notes sur le prompt et le système
   chroma_db/      index (généré, monté en volume Docker)
 docker-compose.yml
 ```
