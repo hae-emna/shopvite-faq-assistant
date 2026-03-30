@@ -12,3 +12,28 @@ services:
       - ./backend/chroma_db:/app/chroma_db
       - ./backend/data:/app/data
       - ./backend/.env:/app/.env
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=10).read()",
+        ]
+      interval: 15s
+      timeout: 12s
+      retries: 5
+      start_period: 180s
+
+  frontend:
+    container_name: shopvite-faq-assistant-frontend
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "8501:8501"
+    environment:
+      API_URL: http://api:8000
+    depends_on:
+      api:
+        condition: service_healthy

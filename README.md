@@ -1,6 +1,6 @@
 # ShopVite — Assistant FAQ (RAG)
 
-API FastAPI qui répond aux questions clients à partir d’une base documentaire indexée : récupération sémantique (Chroma), génération via Hugging Face Inference, réponses contraintes au contexte ShopVite.
+API FastAPI qui répond aux questions clients à partir d’une base documentaire indexée : récupération sémantique (Chroma), génération via Hugging Face Inference, réponses contraintes au contexte ShopVite. Une interface web **Streamlit** (`frontend/`) appelle l’API pour poser des questions et afficher sources et confiance.
 
 ---
 
@@ -63,9 +63,10 @@ Au build Docker, `scripts/ingest.py` réindexe le corpus ; en développement loc
 docker compose up --build
 ```
 
-L’API écoute sur `http://localhost:8000` (documentation interactive : `/docs`).
+- **API :** `http://localhost:8000` (documentation interactive : `/docs`).
+- **Interface web :** `http://localhost:8501` (Streamlit ; le service `frontend` attend que l’API soit saine via `depends_on`).
 
-*Alternative locale (hors Docker) :* depuis `backend/`, après création d’un environnement virtuel et `pip install -r requirements.txt`, exécuter `python scripts/ingest.py` puis `uvicorn src.api.main:app --reload --host 0.0.0.0 --port 8000`.
+*Alternative locale (hors Docker) :* depuis `backend/`, après création d’un environnement virtuel et `pip install -r requirements.txt`, exécuter `python scripts/ingest.py` puis `uvicorn src.api.main:app --reload --host 0.0.0.0 --port 8000`. Pour l’UI seule, depuis `frontend/` avec dépendances installées (`pip install -r requirements.txt`), lancer `streamlit run app.py` en définissant `API_URL=http://localhost:8000` si l’API n’est pas sur l’hôte par défaut.
 
 ---
 
@@ -97,6 +98,7 @@ Pour une synthèse sur le prompt, les choix de conception et les limites du syst
 | **Garde-fous retrieval** | Seuil de distance + message support | Si aucun chunk pertinent (distance trop élevée), pas d’hallucination forcée : réponse standard et `confidence: none`. |
 | **Confiance** | Heuristique sur scores de similarité | Indication qualitative (`high` / `medium` / `low` / `none`) pour l’UI ou le monitoring, sans prétendre à un score probabiliste calibré. |
 | **Conteneur** | Python 3.14 slim, ingestion au build | Image reproductible ; index aligné avec l’image déployée si le corpus est versionné avec le code. |
+| **Interface** | Streamlit (`frontend/app.py`) | Chat simple vers `POST /ask` ; affichage des réponses, sources et confiance ; en Docker, `API_URL` pointe vers le service `api`. |
 
 ---
 
@@ -185,7 +187,11 @@ backend/
   evaluation_report.md   rapport d’éval (régénéré par le script)
   reflection.md          notes sur le prompt et le système
   chroma_db/      index (généré, monté en volume Docker)
-docker-compose.yml
+frontend/
+  app.py          UI Streamlit (chat → /ask)
+  Dockerfile
+  requirements.txt
+docker-compose.yml   services api + frontend
 ```
 
 ---
