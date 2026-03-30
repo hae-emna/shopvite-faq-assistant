@@ -57,6 +57,20 @@ def _escape_md_cell(s: str) -> str:
     return (s or "").replace("|", "\\|").replace("\n", " ").strip()
 
 
+def _source_path_for_report(path_str: str) -> str:
+    """Chemins relatifs au dépôt (`backend/...`) pour le rapport Markdown, sans chemins absolus."""
+    if not path_str or path_str == "inconnu":
+        return path_str
+    p = Path(path_str)
+    if not p.is_absolute():
+        return p.as_posix()
+    try:
+        rel = p.resolve().relative_to(_BACKEND_ROOT)
+        return f"backend/{rel.as_posix()}"
+    except (ValueError, OSError):
+        return p.name
+
+
 def _retry_transient(
     fn,
     *,
@@ -315,7 +329,7 @@ def _evaluate_one_question(
         "question": q,
         "faithfulness": f,
         "answer_relevancy": r,
-        "sources": ", ".join(sources) if sources else "—",
+        "sources": ", ".join(_source_path_for_report(s) for s in sources) if sources else "—",
         "note": note,
         "error": err,
         "warnings": warnings,
